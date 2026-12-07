@@ -1,0 +1,23 @@
+services:
+  backend:
+    build: ./backend
+    container_name: i18n-review-backend
+    environment:
+      APP_DATA_DIR: /data
+    volumes:
+      - i18n_data:/data
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    container_name: i18n-review-frontend
+    depends_on:
+      - backend
+    ports:
+      - "8080:80"
+    restart: unless-stopped
+
+volumes:
+  i18n_data:
